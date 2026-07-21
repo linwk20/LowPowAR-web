@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="LowPowAR: Power-Constrained Tone Mapping for Augmented Reality. TVCG 2026 (ISMAR Journal Track).">
+  <meta name="keywords" content="Augmented Reality, Tone Mapping, Display Power Optimization, Perceptual Quality">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LowPowAR: Power-Constrained Tone Mapping for Augmented Reality | TVCG 2026 (ISMAR Journal Track)</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script defer src="./static/js/gallery.js"></script>
+</head>
+
+<body>
+  <section class="hero publication-header">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              <span class="publication-name">LowPowAR:</span>
+              Power-Constrained Tone Mapping for Augmented Reality
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://linwk20.github.io/">Weikai Lin</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://zhaosheng-thu.github.io/">Sheng Zhao</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://www.linkedin.com/in/ian-ross-716b6063/">Ian Ross</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=xWD7ZRkAAAAJ&amp;hl=en">Carl Marshall</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=J00OHCsAAAAJ&amp;hl=en">Sushant Kondguli</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://yuhaozhu.com/">Yuhao Zhu</a><sup>1</sup>
+              </span>
+            </div>
+
+            <div class="subtitle is-size-5 publication-affiliations">
+              <sup>1</sup> University of Rochester
+              <span aria-hidden="true">&nbsp;&nbsp;</span>
+              <sup>2</sup> Meta
+            </div>
+
+            <div class="publication-venue is-size-5">
+              TVCG 2026 <span class="publication-track">(ISMAR Journal Track)</span>
+            </div>
+
+            <div class="publication-links">
+              <span class="link-block">
+                <span class="button is-normal is-rounded is-dark" aria-disabled="true">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper (Coming Soon)</span>
+                </span>
+              </span>
+              <span class="link-block">
+                <span class="button is-normal is-rounded is-dark" aria-disabled="true">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code (Coming Soon)</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section media-section has-background-light">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Overview</h2>
+        <div class="paper-overview content">
+          <p>
+            Everyday-wearable Augmented Reality (AR) glasses must meet strict power limits, making displays a key
+            target for optimization. We cast display power optimization as a power-constrained tone-mapping problem
+            and propose a human-vision–grounded, learning-based framework that maximizes perceptual quality under a
+            given power budget.
+          </p>
+          <p>
+            We introduce an optimization-friendly tone-mapping operator (TMO) parameterization
+            along with a progressive optimization strategy to effectively navigate the quality-vs-power landscape.
+            We distill the iterative optimization into a lightweight feed-forward neural network for real-time
+            deployment. Subjective experiments show that our method yields better perceptual quality than prior work
+            at the same power budget.
+          </p>
+        </div>
+
+        <figure class="teaser-figure">
+          <img src="static/images/teaser.png"
+            alt="LowPowAR teaser showing optical see-through augmented-reality image formation and comparisons with uniform dimming at 40 and 80 percent power savings.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section media-section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Teaser Video</h2>
+        <div class="featured-video">
+          <video controls preload="metadata" playsinline>
+            <source src="static/videos/teaser.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section media-section has-background-light">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Image Examples</h2>
+        <p class="section-intro">
+          Visual comparisons against baselines across different power budgets and foreground-to-background luminance
+          ratios. The annotated throughput was measured on an NVIDIA Jetson Xavier AGX.
+        </p>
+
+        <figure class="result-card result-card-featured" id="featured-result" tabindex="-1">
+          <img id="featured-result-image" src="static/images/results/main-comparison.png"
+            alt="Main-paper visual comparison of LowPowAR against NoProg, uniform dimming, EAI, and PCSR across two foreground-to-background luminance ratios and two power budgets."
+            loading="lazy">
+        </figure>
+
+        <p class="gallery-hint">Select an image below to view it as the main result.</p>
+        <div class="result-grid">
+          <button class="result-card result-selector" type="button" aria-current="true"
+            data-image="static/images/results/main-comparison.png"
+            data-alt="Main-paper visual comparison of LowPowAR against NoProg, uniform dimming, EAI, and PCSR across two foreground-to-background luminance ratios and two power budgets.">
+            <img src="static/images/results/main-comparison.png"
+              alt="Main-paper comparison thumbnail."
+              loading="lazy">
+          </button>
+          <button class="result-card result-selector" type="button"
+            data-image="static/images/results/supp-caminandes.png"
+            data-alt="Supplemental comparison using a Caminandes foreground and Aria location 2 background.">
+            <img src="static/images/results/supp-caminandes.png"
+              alt="Caminandes comparison thumbnail."
+              loading="lazy">
+          </button>
+          <button class="result-card result-selector" type="button"
+            data-image="static/images/results/supp-messaging.png"
+            data-alt="Supplemental comparison using a messaging foreground and Aria location 5 background.">
+            <img src="static/images/results/supp-messaging.png"
+              alt="Messaging comparison thumbnail."
+              loading="lazy">
+          </button>
+          <button class="result-card result-selector" type="button"
+            data-image="static/images/results/supp-phone.png"
+            data-alt="Supplemental comparison using a phone foreground and pink-noise background.">
+            <img src="static/images/results/supp-phone.png"
+              alt="Phone comparison thumbnail."
+              loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section media-section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Video Examples</h2>
+        <p class="section-intro">
+          LowPowAR can be applied to dynamic content and runs in real time. These examples span communication, social
+          media, video playback, and browsing tasks.
+        </p>
+
+        <div class="example-video-grid">
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="static/videos/examples/facetime_memoji.mp4" type="video/mp4">
+            </video>
+            <figcaption>FaceTime Memoji</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="static/videos/examples/tiktok_ios_scroll.mp4" type="video/mp4">
+            </video>
+            <figcaption>TikTok iOS Scroll</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="static/videos/examples/tiktok_video_slide.mp4" type="video/mp4">
+            </video>
+            <figcaption>TikTok Video Slide</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="static/videos/examples/tiktok_web_browse.mp4" type="video/mp4">
+            </video>
+            <figcaption>TikTok Web Browse</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="static/videos/examples/twitch_browse.mp4" type="video/mp4">
+            </video>
+            <figcaption>Twitch Browse</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="static/videos/examples/youtube_4k_search.mp4" type="video/mp4">
+            </video>
+            <figcaption>YouTube 4K Search</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="static/videos/examples/youtube_home.mp4" type="video/mp4">
+            </video>
+            <figcaption>YouTube Home</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
